@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Anneth ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    background:black;
+    color:white;
+    font-family:Georgia, serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Animación fade */
+.fade{
+    opacity:0;
+    animation:fadeIn 3s forwards;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+button{
+    margin-top:30px;
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#e75480;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Carta */
+.carta{
+    display:none;
+    background:white;
+    color:#333;
+    padding:30px;
+    border-radius:20px;
+    max-width:400px;
+    max-height:80vh;
+    overflow:auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    animation:fadeIn 2s forwards;
+}
+
+.carta h1{
+    color:#e75480;
+}
+</style>
+</head>
+<body>
+
+<div id="inicio">
+    <h1 class="fade">Para Anneth 💖</h1>
+    <p class="fade" style="animation-delay:2s;">
+        Hay algo que quiero decirte…
+    </p>
+    <button onclick="iniciar()" style="display:none;" id="boton">
+        Presiona para descubrirlo ❤️
+    </button>
+</div>
+
+<div class="carta" id="carta">
+    <h1>Feliz 14 de febrero 💖</h1>
+
+    <p>
+    Hoy no solo celebro el amor…
+    te celebro a ti.
+    Tu fuerza, tus logros, tu luz,
+    la mujer increíble que eres.
+    Estoy profundamente orgulloso de ti.
+    </p>
+
+    <p>
+    Perdón por mis días grises,
+    por mis silencios cuando mi mente se llena de ruido.
+    A veces lucho conmigo mismo,
+    pero jamás con lo que siento por ti.
+    </p>
+
+    <p>
+    Contigo encontré paz,
+    intimidad verdadera,
+    alegría incluso en mis momentos más difíciles.
+    </p>
+
+    <p>
+    Gracias por quedarte.
+    Gracias por creer en mí.
+    Gracias por existir.
+    </p>
+
+    <p><strong>Te amo con todo lo que soy ❤️</strong></p>
+</div>
+
+<audio id="musica" src="sparks.mp3" loop></audio>
+
+<script>
+// Mostrar botón después de 4 segundos
+setTimeout(function(){
+    document.getElementById("boton").style.display="inline-block";
+},4000);
+
+function iniciar(){
+    document.body.style.background="linear-gradient(135deg,#ff9a9e,#fad0c4)";
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("carta").style.display="block";
+
+    var audio=document.getElementById("musica");
+    audio.volume=0.1;
+    audio.play();
+
+    // Subir volumen poco a poco
+    var subir=setInterval(function(){
+        if(audio.volume<0.9){
+            audio.volume+=0.05;
+        }else{
+            clearInterval(subir);
+        }
+    },500);
+}
+</script>
+
+</body>
+</html>
